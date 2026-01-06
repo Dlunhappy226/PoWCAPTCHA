@@ -21,7 +21,7 @@ fn check_solution(hash: &[u8], difficulty: u32) -> bool {
 
 #[wasm_bindgen]
 pub fn solve(id: String, difficulty: u32, start: u32, end: u32) -> String {
-    for i in start..(end + 1) {
+    for i in start..end {
         let nonce = format!("{:x}", i);
 
         let mut hasher = Sha256::new();

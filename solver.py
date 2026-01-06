@@ -17,7 +17,7 @@ def check_solution(hash, difficulty):
     return True
 
 def solve(id, difficulty, start=0, end=10000):
-    for x in range(start, end + 1):
+    for x in range(start, end):
         nonce = format(x, "x")
         hash = sha256(id + nonce.encode()).digest()
         
