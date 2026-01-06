@@ -1,0 +1,21 @@
+{
+  "name": "powcaptcha",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "wasm": "file:../wasm/pkg"
+  },
+  "devDependencies": {
+    "esbuild": "^0.27.2",
+    "preact": "^10.28.1",
+    "typescript": "^5.9.3"
+  }
+}

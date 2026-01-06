@@ -1,0 +1,74 @@
+.powcaptcha {
+    box-sizing: border-box;
+    position: relative;
+    display: flex;
+    width: 250px;
+    height: 70px;
+    padding: 16px;
+    align-items: center;
+    border: 1px solid rgba(0, 0, 0, 0.125);
+    border-radius: 6px;
+    gap: 8px;
+    font-family: Tahoma, sans-serif;
+    font-size: 18px;
+}
+
+.powcaptcha[data-state="ready"] {
+    cursor: pointer;
+}
+
+.powcaptcha[data-state="solving"] {
+    cursor: wait;
+}
+
+.powcaptcha[data-state="solved"] {
+    cursor: auto;
+}
+
+.powcaptcha-checkbox {
+    width: 32px;
+    height: 32px;
+}
+
+.powcaptcha-progress-ring,
+.powcaptcha-progress-ring-bg {
+    fill: none;
+    stroke-width: 3;
+    stroke-linecap: round;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+}
+
+.powcaptcha-progress-ring {
+    stroke: #2563eb;
+    stroke-dasharray: 75;
+}
+
+.powcaptcha-progress-ring-bg {
+    stroke: #a3a3a3;
+}
+
+.powcaptcha-checkmark {
+    stroke-dasharray: 30;
+    stroke-dashoffset: 30;
+    animation: powcaptcha-checkmark 0.35s ease forwards;
+}
+
+@keyframes powcaptcha-checkmark {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+.powcaptcha-credits {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    font-size: 8px;
+    color: #000000;
+    text-decoration: none;
+}
+
+.powcaptcha-credits:hover {
+    text-decoration: underline;
+}
