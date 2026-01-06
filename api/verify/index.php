@@ -17,11 +17,11 @@ try {
         throw new Exception("Missing response");
     }
 
-    list($id, $nonce) = explode(".", $_POST["response"], 2);
-
-    if (strlen($nonce) > 64) {
-        throw new Exception("Maximum nonce length exceeded");
+    if (strlen($_POST["response"]) > 128) {
+        throw new Exception("Maximum response length exceeded");
     }
+
+    list($id, $nonce) = explode(".", $_POST["response"], 2);
 }
 catch (Exception $e) {
     http_response_code(400);
