@@ -10,6 +10,7 @@ export function App(props: any) {
     const [solver, setSolver] = useState<Solver | null>(null);
 
     useEffect(() => {
+        // Load the solver and the blobs
         const solver = new Solver(apiEndpoint);
 
         solver.addEventListener("solve", (e) => {
@@ -33,6 +34,7 @@ export function App(props: any) {
     }, [])
 
     const solveCaptcha = async () => {
+        // Stop if the solver is not ready, already solving, or already solved
         if (!solver || solving || solved) {
             return;
         }

@@ -11,6 +11,8 @@ export class Solver extends EventTarget {
     constructor(apiEndpoint: string) {
         super();
         this.apiEndpoint = apiEndpoint ?? "https://api.dlun.tk/captcha";
+
+        // Create blobs for worker.js and the WebAssembly binary
         this.workerUrl = URL.createObjectURL(new Blob([workerJS], { type: "application/javascript" }));
         this.wasmUrl = URL.createObjectURL(new Blob([wasm], { type: "application/wasm" }));
     }
@@ -22,9 +24,11 @@ export class Solver extends EventTarget {
 
         this.running = true;
 
+        // Fetch API for the challenge
         const response = await fetch(`${this.apiEndpoint}/challenge`);
         const { id, difficulty, expires } = await response.json();
 
+        // Set timeout for challenge expiration
         setTimeout(() => {
             this.stop();
             
@@ -32,9 +36,11 @@ export class Solver extends EventTarget {
             this.dispatchEvent(event);
         }, expires * 1000);
 
+        // The workers count is determined by hardware concurrency, capped at 4 to prevent overuse of resources
         const workersCount = Math.min(window.navigator.hardwareConcurrency ?? 1, 4);
 
         for (let i = 0; i < workersCount; i++){
+            // Give each worker a unique search space by salting the challenge ID
             const salt = i.toString(16);
             
             const worker = new Worker(this.workerUrl);
@@ -55,6 +61,8 @@ export class Solver extends EventTarget {
                     this.dispatchEvent(event);
                 } else if (status === "progress") {
                     this.workers[i].percentage = e.data.percentage;
+
+                    // Combine the percentage from all workers
                     const percentage = this.workers.reduce((a: number, b: any) => a + b.percentage, 0);
 
                     const event = new CustomEvent("progress", {
