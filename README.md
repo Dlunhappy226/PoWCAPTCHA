@@ -68,5 +68,6 @@ wasm-pack build --target web
 
 ```bash
 cd js
+npm install
 npm run build
 ```
