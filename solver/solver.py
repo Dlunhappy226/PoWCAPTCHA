@@ -49,6 +49,6 @@ while True:
 
     nonce_batch += 10000
 
-    # Estimate progress based on the expected search space of 2^difficutly
+    # Estimate progress based on the expected search space of 2^difficulty
     progress = (nonce_batch / (2 ** difficulty)) * 100
     print(f"{progress}%")
